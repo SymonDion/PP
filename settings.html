@@ -1,0 +1,443 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mr M - Settings</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+color:#333;
+transition:.4s;
+}
+
+header{
+background:#0a3d62;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:white;
+}
+
+nav{
+display:flex;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+height:300px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url("img/IMG-20260502-WA0000.jpg");
+
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:55px;
+}
+
+.settings{
+padding:50px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card h2{
+margin-bottom:20px;
+color:#0a3d62;
+}
+.card a{
+text-decoration: none;
+background:#0804e4;
+color:white;
+
+display:block;
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+}
+.btn{
+display:block;
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+}
+
+.dark-btn{
+background:#111;
+color:white;
+}
+
+.light-btn{
+background:#eee;
+}
+
+.blue-btn{
+background:#2196f3;
+color:white;
+}
+
+.green-btn{
+background:#2ecc71;
+color:white;
+}
+
+.red-btn{
+background:#e74c3c;
+color:white;
+}
+
+footer{
+background:#0a3d62;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:50px;
+}
+
+.dark{
+background:#111;
+color:white;
+}
+
+.dark .card{
+background:#222;
+}
+
+.dark footer,
+.dark header{
+background:black;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:35px;
+}
+
+nav{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">
+Settings⚙
+</div>
+
+
+</header>
+
+<section class="hero">
+
+<div>
+<h1>Master Settings Center</h1>
+<p>Control The Entire Website</p>
+</div>
+
+</section>
+
+<section class="settings">
+
+<div class="card">
+
+<h2>🎨 Theme Settings</h2>
+
+<button class="btn dark-btn"
+onclick="setTheme('dark')">
+Dark Theme
+</button>
+
+<button class="btn light-btn"
+onclick="setTheme('light')">
+Light Theme
+</button>
+
+<button class="btn blue-btn"
+onclick="setTheme('blue')">
+Blue Theme
+</button>
+
+<button class="btn green-btn"
+onclick="setTheme('green')">
+Green Theme
+</button>
+
+<button class="btn red-btn"
+onclick="setTheme('red')">
+Red Theme
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🔤 Font Size</h2>
+
+<button class="btn"
+onclick="setFont('14px')">
+Small
+</button>
+
+<button class="btn"
+onclick="setFont('18px')">
+Medium
+</button>
+
+<button class="btn"
+onclick="setFont('22px')">
+Large
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>📥 Downloads</h2>
+
+<button class="btn">
+Auto Save Downloads
+</button>
+
+<button class="btn">
+Open PDFs In Viewer
+</button>
+
+<button class="btn">
+Download Directly
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🔔 Notifications</h2>
+
+<button class="btn">
+Enable Notifications
+</button>
+
+<button class="btn">
+Disable Notifications
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🛡 Student Preferences</h2>
+
+<button class="btn">
+Remember Last Page
+</button>
+
+<button class="btn">
+Enable Study Mode
+</button>
+
+<button class="btn">
+Show Motivation Quotes
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>♻ Reset Website</h2>
+
+<button class="btn red-btn"
+onclick="resetAll()">
+Reset All Settings
+</button>
+<a href="index.html">Back ☘</a>
+</div>
+
+</section>
+
+<footer>
+
+<h2> --Settings Center--</h2>
+
+<p>
+Controls Every Page Of The Website
+</p>
+
+</footer>
+
+<script>
+
+function setTheme(theme){
+
+localStorage.setItem("theme",theme);
+
+if(theme==="dark"){
+
+document.body.className="dark";
+
+}
+else if(theme==="blue"){
+
+document.body.style.background="#d6ecff";
+
+}
+else if(theme==="green"){
+
+document.body.style.background="#dfffe2";
+
+}
+else if(theme==="red"){
+
+document.body.style.background="#ffe0e0";
+
+}
+else{
+
+document.body.className="";
+
+document.body.style.background="#f5f7fa";
+
+}
+
+}
+
+function setFont(size){
+
+localStorage.setItem("fontSize",size);
+
+document.body.style.fontSize=size;
+
+}
+
+function resetAll(){
+
+localStorage.clear();
+
+location.reload();
+
+}
+
+window.onload=function(){
+
+let theme=
+localStorage.getItem("theme");
+
+let font=
+localStorage.getItem("fontSize");
+
+if(font){
+
+document.body.style.fontSize=font;
+
+}
+
+if(theme==="dark"){
+
+document.body.classList.add("dark");
+
+}
+else if(theme==="blue"){
+
+document.body.style.background="#d6ecff";
+
+}
+else if(theme==="green"){
+
+document.body.style.background="#dfffe2";
+
+}
+else if(theme==="red"){
+
+document.body.style.background="#ffe0e0";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
